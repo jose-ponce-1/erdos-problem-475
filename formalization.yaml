@@ -64,7 +64,7 @@ sources:
     authors:
       - "Jose Antonio Ponce Cerón"
     type: "original-proof"
-    relationship: "independently-proves"
+    relationship: "other"
     note: >-
       Independent closed-form Walecki-FGM rotational terrace construction proving |A| >= p - 4
       for all primes p (zero-sum and non-zero-sum), purely algebraic |A| <= 5 for all ZMod p,
