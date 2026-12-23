@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos475.erdos_475_card_le_five",
+    "Erdos475.erdos_475_card_pow_lt",
+    "Erdos475.erdos_475_dense_ge_sub_four",
+    "Erdos475.erdos_475_of_neg_sum_not_mem",
+    "Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem",
+    "Erdos475.erdos_475_primes_below_seventeen",
+    "Erdos475.erdos_475_unconditional_frontier_v2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

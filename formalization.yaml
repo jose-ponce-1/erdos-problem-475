@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #475: Unconditional Dense, Small-Set, and Rectification Frontiers for Graham's Rearrangement Conjecture"
+  description: >-
+    Lean 4 (v4.36.0) kernel-verified unconditional frontier theorems for Erdős Problem #475
+    (Graham's Rearrangement Conjecture in F_p \ {0}), matching the exact IsValidOrdering
+    predicate of FormalConjectures/ErdosProblems/475.lean with zero sorry, zero native_decide,
+    and only standard Lean axioms [propext, Quot.sound, Classical.choice]. Proves:
+    (1) |A| <= 5 for all moduli ZMod p (algebraic, zero search);
+    (2) explicit Kravitz rectification |A|^|A| < p for all primes p via Dirichlet pigeonhole
+    and the Z \ {0} bounded ordering theorem;
+    (3) unconditional all-primes dense frontier p <= |A| + 4 (|A| >= p - 4, covering both
+    zero-sum and non-zero-sum subsets) via a closed-form Walecki-FGM 2-arc splice and
+    antipodal parity-reflection construction;
+    (4) zero-sum complement absorption and the all-primes |A| = p - 5 sub-frontier when
+    -sum(A) not in A U {0}; and
+    (5) all primes p < 17 (p in {2, 3, 5, 7, 11, 13}) via analytic closure (p <= 7) and
+    linear O(N) decide +kernel orbit certificates (p in {11, 13}).
+  authors:
+    - "Jose Antonio Ponce Cerón"
+  responsible_maintainers:
+    - "Jose Antonio Ponce Cerón"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "05A05", "11A07"]
+
+sources:
+  - title: "Rearranging small sets for distinct partial sums"
+    authors:
+      - "Noah Kravitz"
+    id: "https://arxiv.org/abs/2407.01835"
+    type: "article"
+    location: "Theorem 1.3 and Dirichlet rectification bound |A|^|A| < p"
+    relationship: "formalizes"
+    note: >-
+      Self-contained formalization of the inductive positive-before-negative ordering in
+      Z \ {0} and the Dirichlet box rectification bound |A|^|A| < p for all primes p.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Distinct partial sums in cyclic groups: polynomial method and constructive approaches"
+    authors:
+      - "Jacob Hicks"
+      - "M. A. Ollis"
+      - "John R. Schmitt"
+    id: "https://arxiv.org/abs/1809.02684"
+    type: "article"
+    location: "Dense non-zero-sum regime |A| >= p - 3"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #475"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list maintainer"
+    id: "https://www.erdosproblems.com/475"
+    type: "web post"
+    location: "Problem #475"
+    relationship: "background"
+  - title: "Closed-form Walecki-FGM 2-arc splice for |A| >= p - 4, algebraic |A| <= 5, zero-sum complement absorption, and kernel certificates for p < 17"
+    authors:
+      - "Jose Antonio Ponce Cerón"
+    type: "original-proof"
+    relationship: "independently-proves"
+    note: >-
+      Independent closed-form Walecki-FGM rotational terrace construction proving |A| >= p - 4
+      for all primes p (zero-sum and non-zero-sum), purely algebraic |A| <= 5 for all ZMod p,
+      zero-sum complement absorption at |A| = p - 5 (-sum(A) not in A U {0}), and kernel-checked
+      certificates for p < 17. Note: an independent informal constructive proof covering |A| = p - 4
+      and |A| = p - 5 (without Lean 4 formalization) was concurrently submitted by Josep Tormo Costa
+      on erdosproblemaday.com/submission/hx29xm (2026-12-21/22). Full conjecture for all p and all A
+      remains open.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/475.lean"
+    relationship: "builds-on"
+    note: >-
+      Uses the exact IsValidOrdering predicate from FormalConjectures/ErdosProblems/475.lean
+      (inline in Challenge.lean using Mathlib primitives only) and extends its proved cases
+      (|A| <= 3 and p < 8) to |A| <= 5, p < 17, |A|^|A| < p, p <= |A| + 4, and the p - 5
+      zero-sum absorption sub-frontier.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-02-000001"
+    relationship: "independent"
+    note: >-
+      Complementary formalization of the Pham-Sauermann asymptotic intermediate regime
+      C_alpha <= |S| <= p^(1 - alpha) (arXiv:2602.15797v1).
+
+status:
+  scope: >-
+    Proves seven unconditional partial/frontier theorems for Erdős Problem #475 in Lean 4
+    v4.36.0 matching FormalConjectures/ErdosProblems/475.lean. Does not resolve the full
+    open conjecture erdos_475 for intermediate sizes 21 <= |A| <= p - 5 at primes 29 <= p < p_0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Erdos475.erdos_475_card_le_five"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos475.erdos_475_card_pow_lt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos475.erdos_475_dense_ge_sub_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos475.erdos_475_of_neg_sum_not_mem"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos475.erdos_475_primes_below_seventeen"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos475.erdos_475_unconditional_frontier_v2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        Google AI Pro (Gemini / Antigravity multi-agent workflow with isolated Blind
+        Mathematical Referee subagent audit), Lean 4 v4.36.0 + Mathlib v4.36.0, and
+        deterministic Python verification scripts. Full Leiden Declaration 2026 disclosure
+        is provided in AI_DISCLOSURE.md.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Jose Antonio Ponce Cerón"
+  notes: >-
+    Passed isolated Blind Mathematical Referee review (VERDICT: PASS, 0 open objections)
+    for both v1 and v2, automated arXiv citation verification (9/9 verified), independent
+    Python verifier tests, lake build, #print axioms audit (only standard Lean axioms, zero
+    sorryAx, zero native_decide), and Palomar mechanical preflight workflow.

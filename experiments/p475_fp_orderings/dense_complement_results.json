@@ -1,0 +1,29 @@
+{
+  "problem": 475,
+  "theorem": "Unconditional closed-form ordering for p <= |A| + 4 (|B| in {0, 1, 2, 3})",
+  "all_ik_triples_11_to_151": {
+    "max_prime": 151,
+    "primes_count": 32,
+    "triples_checked": 110100,
+    "failures": 0,
+    "elapsed_seconds": 3.7375
+  },
+  "all_dense_orbits_2_to_73": {
+    "max_prime": 73,
+    "total_orbits_checked": 5710,
+    "failures": 0,
+    "elapsed_seconds": 0.808,
+    "primes_count": 21
+  },
+  "large_prime_samples": {
+    "primes": [
+      257,
+      1009,
+      4999,
+      9973
+    ],
+    "samples_checked": 200,
+    "failures": 0,
+    "elapsed_seconds": 0.5548
+  }
+}

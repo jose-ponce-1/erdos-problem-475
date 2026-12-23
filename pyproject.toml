@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erdos-problem-475"
+version = "0.1.0"
+description = "Lean 4 (v4.36.0) kernel-verified unconditional frontier results for Erdős Problem #475 (Graham's Rearrangement Conjecture)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Jose Antonio Ponce Cerón", email = "0joseponce0@gmail.com" }
+]
+dependencies = [
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "sympy>=1.13",
+    "pytest>=8.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "experiments*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

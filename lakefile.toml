@@ -1,0 +1,25 @@
+name = "Erdos475"
+version = "0.2.0"
+keywords = ["math"]
+defaultTargets = ["LeanVerifier", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LeanVerifier"
+globs = ["LeanVerifier.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
