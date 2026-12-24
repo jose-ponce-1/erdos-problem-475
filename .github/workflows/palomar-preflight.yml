@@ -2,7 +2,7 @@ name: Palomar Mechanical Preflight
 
 on:
   push:
-    branches: [palomar-v2]
+    branches: [main, palomar-v2]
   workflow_dispatch:
 
 jobs:

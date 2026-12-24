@@ -19,15 +19,21 @@ are pairwise distinct modulo `p`. The empty partial sum is excluded, so an inter
 total partial sum may equal `0 mod p`.
 
 ## Advertised Theorems (v2 Unconditional Frontier)
-1. `Erdos475.erdos_475_card_le_five`: `|A| ≤ 5` for every modulus `p : ℕ` (prime or composite).
-2. `Erdos475.erdos_475_card_pow_lt`: Explicit Kravitz rectification `|A|^{|A|} < p` for every prime `p`.
-3. `Erdos475.erdos_475_dense_ge_sub_four`: Dense frontier `p ≤ |A| + 4` (`|A| ≥ p - 4`, covering
-   both zero-sum and non-zero-sum subsets) for every prime `p`.
-4. `Erdos475.erdos_475_of_neg_sum_not_mem`: Zero-sum complement absorption for every modulus `p : ℕ`.
-5. `Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem`: All-primes dense sub-frontier
+1. `Erdos475.erdos_475_card_le_five`: purely algebraic zero-search proof of `|A| ≤ 5` for every
+   modulus `p : ℕ` (`ZMod p`, prime, composite, or `0`; finite cyclic cases `p > 0` fall within
+   the stronger prior bound `|A| ≤ 20` for finite abelian groups in `arXiv:2603.20961`).
+2. `Erdos475.erdos_475_card_pow_lt`: formalization/adaptation of Kravitz rectification
+   (`arXiv:2407.01835`) to the explicit bound `|A|^{|A|} < p` for every prime `p`.
+3. `Erdos475.erdos_475_dense_ge_sub_four`: closed-form Walecki–FGM dense frontier `p ≤ |A| + 4`
+   (`|A| ≥ p - 4`, covering both zero-sum and non-zero-sum subsets) for every prime `p`.
+4. `Erdos475.erdos_475_of_neg_sum_not_mem`: zero-sum complement absorption for every modulus `p : ℕ`.
+5. `Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem`: all-primes dense sub-frontier
    `p ≤ |A| + 5` when `p ≤ |A| + 4` or `A.sum id ≠ 0 ∧ -A.sum id ∉ A`.
-6. `Erdos475.erdos_475_primes_below_seventeen`: All primes `p < 17` (`p ∈ {2, 3, 5, 7, 11, 13}`).
-7. `Erdos475.erdos_475_unconditional_frontier_v2`: Unified unconditional frontier bundle.
+6. `Erdos475.erdos_475_primes_below_seventeen`: all primes `p < 17` (`p ∈ {2, 3, 5, 7, 11, 13}`).
+7. `Erdos475.erdos_475_unconditional_frontier_v2`: unified unconditional prime-modulus frontier bundle.
+
+Note: This file is the Palomar Comparator statement surface; the seven `sorry` placeholders below
+are deliberate and are proved with zero `sorry` in `Solution.lean`.
 -/
 
 @[expose] public section

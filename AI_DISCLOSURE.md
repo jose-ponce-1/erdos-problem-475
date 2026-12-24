@@ -2,27 +2,28 @@
 
 ## Author & Role Transparency
 - **Contributor:** Jose Antonio Ponce Cerón (`0joseponce0@gmail.com`, `github.com/jose-ponce-1`), Computer Science Engineering student (*Grado en Ingeniería Informática*), **Universidad de Málaga (UMA)**.
-- **Problem:** Erdős Problem #475 (*Graham's Rearrangement Conjecture* in $\mathbb{F}_p \setminus \{0\}$) — v2 unconditional partial / frontier theorems formally verified in Lean 4 (`palomar-v2` package).
-- **Date:** 2026-12-23.
-- **Scope of Human Contribution:** Software engineering, algorithmic problem formulation, pipeline architecture, compute funding (Google AI Pro subscription + local workstation), independent verifier design, and zero-trust formal verification auditing in Lean 4.
-- **Honest Mathematical Attribution:** I do **not** claim manual pure-mathematics authorship of AI-discovered proof constructions, case analyses, or Lean tactic proofs. Every mathematical claim in this repository rests exclusively on deterministic computational artifacts and machine-checked Lean 4 kernel verification (`zero sorry` in `Solution.lean`, `zero native_decide`, standard axioms only).
+- **Problem:** Erdős Problem #475 (*Graham's Rearrangement Conjecture* in $\mathbb{F}_p \setminus \{0\}$) — v2 unconditional partial / frontier theorems formally verified in Lean 4 (Palomar package).
+- **Date:** 2026-12-24 (updated from 2026-12-23 submission).
+- **Scope of Human Contribution:** Software engineering, algorithmic problem formulation, pipeline architecture, compute funding (Google AI Pro subscription + local workstation), independent verifier design, and formal verification auditing in Lean 4.
+- **Honest Mathematical Attribution:** I do **not** claim manual pure-mathematics authorship of AI-discovered proof constructions, case analyses, or Lean tactic proofs. The mathematical validity of the seven compared theorems rests on machine-checked Lean 4 kernel verification of `Solution.lean` against `Challenge.lean` (zero `sorry` in `Solution.lean` and `LeanVerifier/*`, zero `native_decide`, standard Lean axioms only; `Challenge.lean` deliberately contains seven `sorry` placeholders as the Palomar Comparator statement file).
 
 ## AI Models & Tools Used
-- **LLM / Multi-Agent Reasoning, Proof Discovery & Adversarial Review:** Google AI Pro (Gemini / Antigravity multi-agent workflow with isolated Blind Mathematical Referee subagent audit, executed 2026-12-22/23).
+- **LLM / Multi-Agent Reasoning, Proof Discovery & Adversarial Review:** Google AI Pro (Gemini / Antigravity multi-agent workflow with an isolated AI "Blind Mathematical Referee" subagent audit, executed 2026-12-22/23).
 - **Deterministic Python Verification & Orbit Enumeration:** Pure Python 3.13 scripts in `experiments/p475_fp_orderings/` (`verifier.py`, `orbit_solver.py`, `dense_complement_analysis.py`, `gen_small_primes_lean.py`, `p5_terrace_and_small_sets.py`, `adversarial_extremal_search.py`).
 - **Formal Proof Assistant:** Lean 4 (`leanprover/lean4:v4.36.0`) with Mathlib (`v4.36.0`), matching `google-deepmind/formal-conjectures`.
 
-## What Was Independently Verified
-1. **Statement Integrity:** Checked character-for-character and by definitional equality (`rfl`) against `google-deepmind/formal-conjectures/FormalConjectures/ErdosProblems/475.lean` (`IsValidOrdering`, upstream file unmodified), and packaged for `lake comparator` in `Challenge.lean` / `Solution.lean` / `comparator.json`.
-2. **Kernel Verification:** Compiled cleanly with `lake build LeanVerifier Challenge Solution` and audited via `#print axioms` (`src/audit_proof.py`) confirming for all 7 flagship theorems in `Solution.lean`:
-   - `sorryAx` is **absent**.
-   - `Lean.ofReduceBool` and `Lean.trustCompiler` (`native_decide`) are **absent**.
-   - Only standard Lean axioms `[propext, Classical.choice, Quot.sound]` appear.
-3. **Independent Deterministic Verifier & CI:** Checked by pure-Python verifiers (`experiments/p475_fp_orderings/verifier.py`), unit tests (`tests/`), and automated GitHub Actions CI (`.github/workflows/verify.yml` and `.github/workflows/palomar-preflight.yml`).
-4. **Bibliography Integrity:** All 9 cited arXiv papers in `RESEARCH.md` were programmatically verified against `export.arxiv.org` via `src/verify_citations.py` (`0` failures).
-5. **Blind Adversarial Review:** Passed isolated blind mathematical referee audits (`VERDICT: PASS`, `OPEN_OBJECTIONS: 0`) for both v1 and v2.
+## What Each Check Establishes (and Its Limits)
+1. **Statement Integrity (`Challenge.lean` / `Solution.lean` / `comparator.json`):** Checked character-for-character against `IsValidOrdering` in `google-deepmind/formal-conjectures/FormalConjectures/ErdosProblems/475.lean` and verified mechanically by Palomar / `lake comparator` to establish that `Solution.lean` proves the exact declarations stated in `Challenge.lean`.
+2. **Lean 4 Kernel Verification:** `lake build LeanVerifier Challenge Solution` and `#print axioms` (`src/audit_proof.py`) establish for all seven compared theorems in `Solution.lean` (and all proof modules in `LeanVerifier/*`) that:
+   - `sorryAx` is **absent** (the seven `sorry` placeholders reside solely in the `Challenge.lean` statement file),
+   - `Lean.ofReduceBool` and `Lean.trustCompiler` (`native_decide`) are **absent**, and
+   - only the standard Lean axioms `[propext, Classical.choice, Quot.sound]` appear.
+   *(Kernel verification guarantees logical soundness of the formalized theorems under those axioms; it does not check informal prose, novelty, or bibliographic attribution.)*
+3. **Independent Deterministic Python Tests & CI:** `experiments/p475_fp_orderings/verifier.py`, `tests/`, and GitHub Actions (`.github/workflows/verify.yml`, `.github/workflows/palomar-preflight.yml`) validate the finite computational experiments, regex/API helpers, and Lean axiom checks on the tested inputs.
+4. **Automated Citation Identifier Lookup (`src/verify_citations.py`):** Queries `export.arxiv.org` (and Crossref for DOIs) to verify only that each cited arXiv identifier resolves to a returned entry with a non-empty title and an `/abs/` URL. **Limitation:** This script is strictly an identifier lookup; it does **not** verify cited authorship, mathematical claims, theorem numbering, or attribution. Author lists and mathematical attribution were checked separately against the arXiv metadata and papers.
+5. **AI Blind Adversarial Review:** Internal self-assessment using an isolated AI subagent (`VERDICT: PASS`, `OPEN_OBJECTIONS: 0`). This is an automated pre-check and does **not** substitute for human mathematical peer review.
 
 ---
 
-## Declaración de Transparencia (Español — UMA / LinkedIn / Palomar)
-Como estudiante de **Grado en Ingeniería Informática en la Universidad de Málaga (UMA)**, financio, diseño y audito este pipeline abierto que combina modelos de IA (Google AI Pro / Gemini / Antigravity), verificadores deterministas en Python y verificación formal en **Lean 4 (`v4.36.0`)**. No me atribuyo ningún mérito matemático manual que corresponda a la IA: mi aportación es la ingeniería del sistema, la verificación adversarial ciega y el blindaje formal mediante el kernel de Lean 4, garantizando reproducibilidad total y cero alucinaciones.
+## Declaración de Transparencia (Español — UMA / Palomar)
+Como estudiante de **Grado en Ingeniería Informática en la Universidad de Málaga (UMA)**, financio, diseño y audito este pipeline abierto que combina modelos de IA (Google AI Pro / Gemini / Antigravity), verificadores deterministas en Python y verificación formal en **Lean 4 (`v4.36.0`)**. No me atribuyo ningún mérito matemático manual que corresponda a la IA: mi aportación es la ingeniería del sistema, la auditoría técnica y la verificación formal de los teoremas en `Solution.lean` y `LeanVerifier/*` mediante el kernel de Lean 4 (sin `sorry` ni `native_decide`, únicamente con axiomas estándar). Cada comprobación automatizada se limita estrictamente a lo que verifica (validez lógica en el kernel de Lean 4 para los enunciados formalizados; comprobación finita de instancias en Python; resolución de identificadores en `export.arxiv.org` para los IDs de arXiv), mientras que la prosa, la atribución bibliográfica y la interpretación requieren revisión editorial humana.

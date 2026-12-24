@@ -2,9 +2,9 @@ name: Formal Lean 4 & Python Verification
 
 on:
   push:
-    branches: [palomar-v2]
+    branches: [main, palomar-v2]
   pull_request:
-    branches: [palomar-v2]
+    branches: [main, palomar-v2]
   workflow_dispatch:
 
 jobs:
