@@ -47,13 +47,10 @@ def test_parse_print_axioms_detects_disallowed() -> None:
 @pytest.mark.parametrize(
     ("module_import", "theorem_name"),
     [
-        ("Solution", "Erdos475.erdos_475_card_le_five"),
+        ("Solution", "Erdos475.erdos_475_int"),
         ("Solution", "Erdos475.erdos_475_card_pow_lt"),
         ("Solution", "Erdos475.erdos_475_dense_ge_sub_four"),
-        ("Solution", "Erdos475.erdos_475_of_neg_sum_not_mem"),
         ("Solution", "Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem"),
-        ("Solution", "Erdos475.erdos_475_primes_below_seventeen"),
-        ("Solution", "Erdos475.erdos_475_unconditional_frontier_v2"),
     ],
 )
 def test_solution_theorems_pass_audit(module_import: str, theorem_name: str) -> None:

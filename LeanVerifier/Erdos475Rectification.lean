@@ -296,6 +296,45 @@ theorem erdos_475_int_bounded (P N : Finset ℕ) (hP : ∀ x ∈ P, 0 < x) (hN :
       have hle := htake_le ln (m - lp.length)
       omega
 
+/-- **Kravitz's Integer Rearrangement Theorem (`arXiv:2407.01835`, Theorem 1.3):**
+    Every finite subset `A ⊆ ℤ \ {0}` admits a valid ordering with pairwise distinct
+    nonempty partial sums. -/
+theorem erdos_475_int (A : Finset ℤ) (hzero : (0 : ℤ) ∉ A) :
+    ∃ l : List ℤ,
+      l.Nodup ∧ l.toFinset = A ∧
+        ∀ m ∈ Finset.Icc 1 l.length, ∀ n ∈ Finset.Icc 1 l.length,
+          (l.take m).sum = (l.take n).sum → m = n := by
+  set P : Finset ℕ := (A.filter (fun z : ℤ => 0 < z)).image Int.natAbs
+  set N : Finset ℕ := (A.filter (fun z : ℤ => z < 0)).image Int.natAbs
+  have hP : ∀ x ∈ P, 0 < x := by
+    intro x hx
+    simp only [P, Finset.mem_image, Finset.mem_filter] at hx
+    obtain ⟨z, ⟨_, hz⟩, rfl⟩ := hx
+    omega
+  have hN : ∀ y ∈ N, 0 < y := by
+    intro y hy
+    simp only [N, Finset.mem_image, Finset.mem_filter] at hy
+    obtain ⟨z, ⟨_, hz⟩, rfl⟩ := hy
+    omega
+  obtain ⟨L, hnd, hset, hdist, _⟩ := erdos_475_int_bounded P N hP hN
+  refine ⟨L, hnd, ?_, hdist⟩
+  rw [hset]
+  ext z
+  simp only [Finset.mem_union, Finset.mem_image, P, N, Finset.mem_filter]
+  constructor
+  · rintro (⟨x, ⟨w, ⟨hwA, hwpos⟩, rfl⟩, rfl⟩ | ⟨y, ⟨w, ⟨hwA, hwneg⟩, rfl⟩, rfl⟩)
+    · have hEq : ((w.natAbs : ℕ) : ℤ) = w := by omega
+      rwa [hEq]
+    · have hEq : -((w.natAbs : ℕ) : ℤ) = w := by omega
+      rwa [hEq]
+  · intro hzA
+    have hz0 : z ≠ 0 := fun h => hzero (h ▸ hzA)
+    rcases lt_or_gt_of_ne hz0 with hneg | hpos
+    · right
+      exact ⟨z.natAbs, ⟨z, ⟨hzA, hneg⟩, rfl⟩, by omega⟩
+    · left
+      exact ⟨z.natAbs, ⟨z, ⟨hzA, hpos⟩, rfl⟩, by omega⟩
+
 /-- **Explicit Small-Set Rectification Theorem (`|A|^{|A|} < p`):**
     For every prime `p` and every subset `A ⊆ 𝔽_p \ {0}` satisfying `A.card ^ A.card < p`,
     `A` has a valid ordering (self-contained Dirichlet Pigeonhole + Kravitz `ℤ \ {0}` proof). -/

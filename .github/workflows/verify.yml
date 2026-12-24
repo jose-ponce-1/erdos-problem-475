@@ -37,7 +37,7 @@ jobs:
           python -m src.verify_citations README.md
           python -m src.verify_citations AI_DISCLOSURE.md
           python -m src.verify_citations RESEARCH.md
-          python -m src.audit_proof --no-build \
-            --project-dir . \
-            --module Solution \
-            --theorem Erdos475.erdos_475_unconditional_frontier_v2
+          python -m src.audit_proof --no-build --project-dir . --module Solution --theorem Erdos475.erdos_475_int
+          python -m src.audit_proof --no-build --project-dir . --module Solution --theorem Erdos475.erdos_475_card_pow_lt
+          python -m src.audit_proof --no-build --project-dir . --module Solution --theorem Erdos475.erdos_475_dense_ge_sub_four
+          python -m src.audit_proof --no-build --project-dir . --module Solution --theorem Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem

@@ -2,35 +2,32 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problem #475: Unconditional Dense, Small-Set, and Rectification Frontiers for Graham's Rearrangement Conjecture"
+  name: "Erdős Problem #475: Unconditional Dense Frontier and Kravitz Rectification for Graham's Rearrangement Conjecture"
   description: >-
-    Lean 4 (v4.36.0) kernel-verified unconditional partial/frontier theorems for Erdős Problem #475
-    (Graham's Rearrangement Conjecture in F_p \ {0}), matching the exact IsValidOrdering
-    predicate of FormalConjectures/ErdosProblems/475.lean with zero sorry in Solution.lean and
-    LeanVerifier/* (Challenge.lean deliberately contains the seven comparator placeholder sorries),
-    zero native_decide, and only standard Lean axioms [propext, Quot.sound, Classical.choice].
-    The compared bundle combines five results with distinct provenance:
-    (1) Erdos475.erdos_475_card_pow_lt formalizes Kravitz's inductive positive-before-negative
-    ordering in Z \ {0} (arXiv:2407.01835, Theorem 1.3) and adapts his Dirichlet pigeonhole
-    rectification argument to the explicit finite-field bound |A|^|A| < p for all primes p;
-    (2) Erdos475.erdos_475_card_le_five gives a purely algebraic, zero-search Lean 4 proof for
-    |A| <= 5 uniformly over ZMod p for every p : Nat (extending card_le_three from
-    FormalConjectures to composite moduli and ZMod 0 = Z; the finite cyclic cases p > 0 fall
-    within the stronger prior small-set bound |A| <= 20 for finite abelian groups by
-    Costa-Della Fiore-Fontana-Vena, arXiv:2603.20961);
-    (3) Erdos475.erdos_475_dense_ge_sub_four proves the unconditional all-primes dense frontier
-    p <= |A| + 4 (|A| >= p - 4, covering both zero-sum and non-zero-sum subsets) via a
-    closed-form Walecki-FGM 2-arc splice and antipodal parity-reflection construction, extending
-    the non-zero-sum |A| >= p - 3 regime of Hicks-Ollis-Schmitt (arXiv:1809.02684);
-    (4) Erdos475.erdos_475_of_neg_sum_not_mem and
-    Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem prove zero-sum complement absorption
-    for all ZMod p and the resulting all-primes |A| = p - 5 sub-frontier when -sum(A) not in
-    A U {0};
-    (5) Erdos475.erdos_475_primes_below_seventeen proves all primes p < 17 (p in {2, 3, 5, 7, 11, 13})
-    via analytic closure for p <= 7 and linear O(N) decide +kernel orbit certificates for
-    p in {11, 13}, extending primes_below_eight in FormalConjectures; and
-    Erdos475.erdos_475_unconditional_frontier_v2 packages the five prime-modulus conditions into
-    one theorem.
+    Lean 4 (v4.36.0) kernel-verified formalization of dense and rectification results for Erdős
+    Problem #475 (Graham's Rearrangement Conjecture in F_p \ {0}), matching the exact
+    IsValidOrdering predicate of FormalConjectures/ErdosProblems/475.lean with zero sorry in
+    Solution.lean and LeanVerifier/* (Challenge.lean deliberately contains the four comparator
+    placeholder sorries), zero native_decide, zero finite-case bitmask tables in Solution.lean's
+    import graph, and only standard Lean axioms [propext, Quot.sound, Classical.choice].
+    The four compared theorems in comparator.json / Challenge.lean / Solution.lean cover two
+    purely analytic/algebraic regimes:
+    (1) Rectification regime: Erdos475.erdos_475_int formalizes Kravitz's integer rearrangement
+    theorem (arXiv:2407.01835, Theorem 1.3: every finite subset A subseteq Z \ {0} admits a valid
+    ordering, proved via his positive-before-negative bounded ordering erdos_475_int_bounded),
+    and Erdos475.erdos_475_card_pow_lt proves the explicit finite-field rectification bound
+    |A|^|A| < p for every prime p by combining erdos_475_int_bounded with a self-contained
+    Dirichlet pigeonhole dilation directly in F_p^x (in place of Lev's Freiman-isomorphism
+    Theorem 2.1 used in Kravitz's Theorem 1.2; for every prime p >= 7, every integer
+    |A| <= log p / log log p satisfies |A|^|A| < p);
+    (2) Dense regime (all primes p): Erdos475.erdos_475_dense_ge_sub_four proves the
+    unconditional all-primes dense frontier p <= |A| + 4 (|A| >= p - 4, covering both zero-sum
+    and non-zero-sum subsets) via a closed-form Walecki-FGM 2-arc splice and antipodal
+    parity-reflection construction, extending the non-zero-sum |A| >= p - 3 regime of
+    Hicks-Ollis-Schmitt (arXiv:1809.02684); and
+    Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem extends this to the all-primes
+    |A| = p - 5 sub-frontier whenever A.sum id != 0 and -A.sum id not in A via zero-sum
+    complement absorption.
   authors:
     - "Jose Antonio Ponce Cerón"
   responsible_maintainers:
@@ -47,13 +44,37 @@ sources:
       - "Noah Kravitz"
     id: "https://arxiv.org/abs/2407.01835"
     type: "paper"
-    location: "Theorem 1.3 and Dirichlet rectification argument"
+    location: "Theorem 1.3 (integer valid ordering) and Theorem 1.2 (rectification to F_p)"
     relationship: "adapts"
     note: >-
-      LeanVerifier/Erdos475Rectification.lean formalizes Kravitz's inductive positive-before-negative
-      ordering theorem in Z \ {0} (Theorem 1.3) and adapts his Dirichlet pigeonhole rectification
-      argument into the explicit all-primes bound |A|^|A| < p proved in
-      Erdos475.erdos_475_card_pow_lt (and included in erdos_475_unconditional_frontier_v2).
+      LeanVerifier/Erdos475Rectification.lean formalizes Kravitz's Theorem 1.3
+      (Erdos475.erdos_475_int) via his inductive positive-before-negative ordering in Z \ {0}
+      (erdos_475_int_bounded), and establishes the explicit all-primes rectification bound
+      |A|^|A| < p (Erdos475.erdos_475_card_pow_lt) using a self-contained Dirichlet pigeonhole
+      dilation directly in F_p^x in place of Lev's Freiman-isomorphism Theorem 2.1 used in
+      Kravitz's proof of Theorem 1.2 (|A| <= log p / log log p). For every prime p >= 7, any
+      integer |A| <= log p / log log p satisfies |A|^|A| < p.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Distinct Partial Sums in Cyclic Groups: Polynomial Method and Constructive Approaches"
+    authors:
+      - "Jacob Hicks"
+      - "M. A. Ollis"
+      - "John R. Schmitt"
+    id: "https://arxiv.org/abs/1809.02684"
+    type: "paper"
+    location: "Dense non-zero-sum regime |A| >= p - 3 for prime order p"
+    relationship: "background"
+    note: >-
+      Prior dense-regime benchmark for non-zero-sum subsets of size |A| >= p - 3 in F_p \ {0}.
+      Our closed-form Walecki-FGM 2-arc splice and antipodal parity-reflection construction in
+      Erdos475.erdos_475_dense_ge_sub_four extends this unconditionally to p <= |A| + 4
+      (|A| >= p - 4, covering both zero-sum and non-zero-sum subsets for all primes p), and
+      Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem adds the |A| = p - 5 sub-case
+      where A.sum id != 0 and -A.sum id not in A via zero-sum complement absorption. Note: an
+      independent informal constructive proof covering |A| = p - 4 and |A| = p - 5 (without
+      Lean 4 formalization) was concurrently submitted by Josep Tormo Costa on
+      erdosproblemaday.com/submission/hx29xm (2026-12-21/22).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Graham conjecture on small sets in abelian groups"
@@ -65,35 +86,10 @@ sources:
     id: "https://arxiv.org/abs/2603.20961"
     type: "paper"
     location: "Small-set bound |A| <= 20 for finite abelian groups (|A| <= 22 for zero-sum sets)"
-    relationship: "other"
-    note: >-
-      Establishes the stronger prior small-set theorem |A| <= 20 for all finite abelian groups
-      (building on earlier bounds such as Costa-Pellegrini, arXiv:2003.05939, |A| <= 12). This
-      prior literature theorem subsumes the finite cyclic cases (p > 0) of
-      Erdos475.erdos_475_card_le_five; our contribution in Erdos475Extended.lean is a self-contained,
-      purely algebraic, zero-search Lean 4 proof of |A| <= 5 stated uniformly for ZMod p across all
-      p : Nat (including composite moduli and ZMod 0 = Z), extending card_le_three from
-      FormalConjectures. Also cited (unformalized) when stating the narrower literature-combined gap.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-  - title: "Distinct Partial Sums in Cyclic Groups: Polynomial Method and Constructive Approaches"
-    authors:
-      - "Jacob Hicks"
-      - "M. A. Ollis"
-      - "John R. Schmitt"
-    id: "https://arxiv.org/abs/1809.02684"
-    type: "paper"
-    location: "Dense non-zero-sum regime |A| >= p - 3"
     relationship: "background"
     note: >-
-      Prior dense-regime benchmark for non-zero-sum subsets of size |A| >= p - 3 in F_p \ {0}.
-      Our closed-form Walecki-FGM 2-arc splice and antipodal parity-reflection construction in
-      Erdos475.erdos_475_dense_ge_sub_four extends this unconditionally to p <= |A| + 4
-      (|A| >= p - 4, covering both zero-sum and non-zero-sum subsets for all primes p), and
-      erdos_475_dense_ge_sub_five_of_neg_sum_not_mem adds the |A| = p - 5 sub-case where
-      A.sum id != 0 and -A.sum id not in A. Note: an independent informal constructive proof
-      covering |A| = p - 4 and |A| = p - 5 (without Lean 4 formalization) was concurrently
-      submitted by Josep Tormo Costa on erdosproblemaday.com/submission/hx29xm (2026-12-21/22).
+      Not formalized in this repository; cited solely to report the narrower literature-combined
+      gap in status.scope when combined with our dense Lean theorem |A| >= p - 4.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "On Graham's rearrangement conjecture"
@@ -126,9 +122,10 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Uses the exact IsValidOrdering predicate from FormalConjectures/ErdosProblems/475.lean
-      (stated inline in Challenge.lean using Mathlib primitives only) and extends its proved cases
-      (card_le_three and primes_below_eight) to |A| <= 5 (all ZMod p), p < 17, |A|^|A| < p,
-      p <= |A| + 4, and the p - 5 zero-sum complement absorption sub-frontier.
+      (stated inline in Challenge.lean using Mathlib primitives only) and establishes the
+      integer rearrangement theorem, explicit finite-field rectification |A|^|A| < p, dense
+      all-primes frontier p <= |A| + 4, and the |A| = p - 5 zero-sum complement absorption
+      sub-frontier.
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-02-000001"
     relationship: "independent"
     note: >-
@@ -137,32 +134,36 @@ related_formalizations:
 
 status:
   scope: >-
-    Coverage of the seven compared Lean theorems in Solution.lean / Challenge.lean:
-    (a) for every modulus p : Nat (prime, composite, or 0), all subsets A subseteq ZMod p \ {0}
-    with |A| <= 5 (erdos_475_card_le_five) plus the zero-sum complement absorption reduction
-    (erdos_475_of_neg_sum_not_mem);
-    (b) for every prime p and every A subseteq F_p \ {0}, all cases satisfying at least one of
-    the five disjuncts in erdos_475_unconditional_frontier_v2: p < 17 (p in {2, 3, 5, 7, 11, 13}),
-    |A| <= 5, |A|^|A| < p, p <= |A| + 4 (|A| >= p - 4), or
-    (p <= |A| + 5 and A.sum id != 0 and -A.sum id not in A).
-    Cases NOT covered by the compared Lean theorems themselves: for every prime p >= 17, any
-    A subseteq F_p \ {0} with 6 <= |A| <= p - 5 such that |A|^|A| >= p and (when |A| = p - 5)
-    either A.sum id = 0 or -A.sum id in A — starting at p = 17 with |A| = 6 (specifically
-    6 <= |A| <= 11 and the excluded |A| = 12 subsets at p = 17).
-    Literature-combined gap (conclusion obtained by combining the Lean dense theorem |A| >= p - 4
-    with external results reported in the literature that are NOT formalized in this repository):
-    combining erdos_475_dense_ge_sub_four with the prior small-set theorem |A| <= 20 for finite
-    abelian groups of Costa-Della Fiore-Fontana-Vena (arXiv:2603.20961) and the asymptotic theorem
-    for all sufficiently large primes p >= p_0 of Pham-Sauermann (arXiv:2602.15797; complemented
-    for |A| >= n_0 by Kuang-Wang arXiv:2610.34424 and Nguyen-Tran-Vu arXiv:2610.40712) narrows the
-    remaining open range of Erdős Problem #475 in the literature to 21 <= |A| <= p - 5 for primes
-    29 <= p < p_0 (with the non-zero-sum, -sum(A) not in A sub-case of |A| = p - 5 also covered
-    by erdos_475_dense_ge_sub_five_of_neg_sum_not_mem).
+    Coverage of the four compared Lean theorems in Solution.lean / Challenge.lean:
+    (a) every finite subset A subseteq Z \ {0} (erdos_475_int);
+    (b) for every prime p and every A subseteq F_p \ {0}, all subsets satisfying at least one of
+    |A|^|A| < p (erdos_475_card_pow_lt), p <= |A| + 4 (erdos_475_dense_ge_sub_four), or
+    (p <= |A| + 5 and A.sum id != 0 and -A.sum id not in A)
+    (erdos_475_dense_ge_sub_five_of_neg_sum_not_mem). In particular, all subsets for primes
+    p in {2, 3, 5, 7} are completely covered by these conditions.
+    Cases NOT covered by the four compared Lean theorems themselves: for every prime p >= 11,
+    any A subseteq F_p \ {0} with |A|^|A| >= p and |A| <= p - 5 such that (when |A| = p - 5)
+    either A.sum id = 0 or -A.sum id in A — starting at p = 11 with |A| = 3 (specifically
+    3 <= |A| <= 5 and the excluded |A| = 6 subsets at p = 11).
+    Uncompared auxiliary modules retained in LeanVerifier/ (Erdos475SmallPrimes.lean,
+    Erdos475Cert.lean, Erdos475Main.lean, and the small-set helper theorems in
+    Erdos475Extended.lean) are NOT part of comparator.json / Challenge.lean / Solution.lean and
+    are excluded from the claimed results of this submission.
+    Literature-combined gap (conclusion obtained by combining the dense Lean theorem
+    |A| >= p - 4 with external results reported in the literature that are NOT formalized in
+    this repository): combining erdos_475_dense_ge_sub_four with the prior small-set theorem
+    |A| <= 20 for finite abelian groups of Costa-Della Fiore-Fontana-Vena (arXiv:2603.20961) and
+    the asymptotic theorem for all sufficiently large primes p >= p_0 of Pham-Sauermann
+    (arXiv:2602.15797; complemented for |A| >= n_0 by Kuang-Wang arXiv:2610.34424 and
+    Nguyen-Tran-Vu arXiv:2610.40712) narrows the remaining open range of Erdős Problem #475 in
+    the literature to 21 <= |A| <= p - 5 for primes 29 <= p < p_0 (with the non-zero-sum,
+    -sum(A) not in A sub-case of |A| = p - 5 also covered by
+    erdos_475_dense_ge_sub_five_of_neg_sum_not_mem).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "Erdos475.erdos_475_card_le_five"
+    - declaration: "Erdos475.erdos_475_int"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -177,22 +178,7 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "Erdos475.erdos_475_of_neg_sum_not_mem"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
     - declaration: "Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-    - declaration: "Erdos475.erdos_475_primes_below_seventeen"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-    - declaration: "Erdos475.erdos_475_unconditional_frontier_v2"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -200,61 +186,47 @@ status:
 
 fidelity:
   divergences: >-
-    (1) Erdos475.erdos_475_card_pow_lt adapts Kravitz (arXiv:2407.01835) by formalizing Theorem 1.3
-    for Z \ {0} and proving the explicit finite-field rectification condition |A|^|A| < p via
-    Dirichlet pigeonhole directly over ZMod p.
-    (2) Erdos475.erdos_475_card_le_five proves only |A| <= 5 (far weaker than the prior |A| <= 20
-    finite abelian group bound of Costa-Della Fiore-Fontana-Vena, arXiv:2603.20961), but does so
-    with a self-contained algebraic zero-search Lean 4 proof stated uniformly for ZMod p across all
-    p : Nat (including composite moduli and ZMod 0 = Z).
-    (3) Erdos475.erdos_475_dense_ge_sub_four, erdos_475_of_neg_sum_not_mem, and
-    erdos_475_dense_ge_sub_five_of_neg_sum_not_mem are new Lean 4 formalizations via a closed-form
-    Walecki-FGM 2-arc splice and parity-reflection construction (extending Hicks-Ollis-Schmitt
-    |A| >= p - 3 to p <= |A| + 4 including zero-sum sets, plus the -sum(A) not in A U {0} sub-case
-    at |A| = p - 5; concurrent informal work by J. Tormo Costa on erdosproblemaday.com/submission/hx29xm
-    is noted).
-    (4) Erdos475.erdos_475_primes_below_seventeen provides kernel-checked Lean 4 certificates
-    (analytic for p <= 7, decide +kernel for p in {11, 13}); larger finite primes (e.g. p <= 31 / 43)
-    have been checked outside Lean in prior informal computations.
+    (1) Erdos475.erdos_475_int formalizes Kravitz (arXiv:2407.01835), Theorem 1.3 verbatim
+    (every finite subset of Z \ {0} admits a valid ordering), proved via his positive-before-negative
+    bounded construction (erdos_475_int_bounded).
+    (2) Erdos475.erdos_475_card_pow_lt adapts Kravitz's rectification strategy (Theorem 1.2,
+    |A| <= log p / log log p via Lev's Freiman-isomorphism Theorem 2.1) by replacing Lev's
+    criterion with a self-contained Dirichlet pigeonhole dilation directly in F_p^x, yielding
+    the explicit integer-exponent condition |A|^|A| < p for every prime p (which strictly
+    implies |A| <= floor(log p / log log p) for all primes p >= 7; for p in {3, 5}, log p / log log p
+    is inflated because log log p is near 0, and all nonempty subsets of F_p \ {0} already fall
+    under p <= |A| + 4).
+    (3) Erdos475.erdos_475_dense_ge_sub_four and
+    Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem are original Lean 4 proofs via a
+    closed-form Walecki-FGM 2-arc splice, antipodal parity reflection, and zero-sum complement
+    absorption (unconditionally extending Hicks-Ollis-Schmitt arXiv:1809.02684 |A| >= p - 3 to
+    p <= |A| + 4 including zero-sum sets, plus the -sum(A) not in A U {0} sub-case at
+    |A| = p - 5; concurrent informal work without Lean formalization by J. Tormo Costa on
+    erdosproblemaday.com/submission/hx29xm is noted).
 
 alignment:
   namespace: "Erdos475"
   statements:
-    - source: "Kravitz (arXiv:2407.01835), Theorem 1.3 + Dirichlet rectification"
+    - source: "Kravitz (arXiv:2407.01835), Theorem 1.3 (valid ordering for finite subsets of Z \\ {0})"
+      lean: "Erdos475.erdos_475_int"
+      module: "LeanVerifier/Erdos475Rectification.lean"
+      status: "proved"
+      note: "Exact formalization of Kravitz Theorem 1.3 via the bounded positive-before-negative construction erdos_475_int_bounded."
+    - source: "Kravitz (arXiv:2407.01835), Theorem 1.2 (rectification to F_p; adapted via direct Dirichlet pigeonhole dilation)"
       lean: "Erdos475.erdos_475_card_pow_lt"
       module: "LeanVerifier/Erdos475Rectification.lean"
       status: "proved"
-      note: "Adapts Kravitz's rectification argument to the explicit bound |A|^|A| < p for all primes p."
-    - source: "Costa-Della Fiore-Fontana-Vena (arXiv:2603.20961), |A| <= 20 in finite abelian groups (prior stronger result); extends FormalConjectures card_le_three"
-      lean: "Erdos475.erdos_475_card_le_five"
-      module: "LeanVerifier/Erdos475Extended.lean"
-      status: "proved"
-      note: "Purely algebraic zero-search Lean 4 proof for |A| <= 5 over ZMod p for all p : Nat (finite cyclic cases p > 0 fall inside the prior bound |A| <= 20)."
+      note: "Explicit finite-field rectification bound |A|^|A| < p for all primes p (implies |A| <= log p / log log p for all primes p >= 7)."
     - source: "Closed-form Walecki-FGM 2-arc splice and parity reflection (extending Hicks-Ollis-Schmitt arXiv:1809.02684 |A| >= p - 3)"
       lean: "Erdos475.erdos_475_dense_ge_sub_four"
       module: "LeanVerifier/Erdos475Dense4.lean"
       status: "proved"
-      note: "All-primes dense frontier p <= |A| + 4 covering both zero-sum and non-zero-sum subsets."
-    - source: "Zero-sum complement rotation-and-slice reduction (all ZMod p)"
-      lean: "Erdos475.erdos_475_of_neg_sum_not_mem"
-      module: "LeanVerifier/Erdos475Extended.lean"
-      status: "proved"
-      note: "Holds for every p : Nat whenever A.sum id != 0 and -A.sum id not in A."
+      note: "Unconditional all-primes dense frontier p <= |A| + 4 covering both zero-sum and non-zero-sum subsets."
     - source: "Dense sub-frontier |A| = p - 5 via zero-sum complement absorption"
       lean: "Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem"
       module: "LeanVerifier/Erdos475Extended.lean"
       status: "proved"
-      note: "Follows from erdos_475_dense_ge_sub_four and erdos_475_of_neg_sum_not_mem."
-    - source: "Small primes p < 17 (extends FormalConjectures primes_below_eight)"
-      lean: "Erdos475.erdos_475_primes_below_seventeen"
-      module: "LeanVerifier/Erdos475SmallPrimes.lean"
-      status: "proved"
-      note: "Analytic closure for p <= 7 and decide +kernel orbit certificates for p in {11, 13}."
-    - source: "Unified unconditional prime-modulus frontier bundle"
-      lean: "Erdos475.erdos_475_unconditional_frontier_v2"
-      module: "LeanVerifier/Erdos475Main.lean"
-      status: "proved"
-      note: "Combines the five prime-modulus results above into a single disjunction."
+      note: "Combines erdos_475_dense_ge_sub_four with zero-sum complement rotation-and-slice absorption for all primes p."
 
 automation:
   methods:
@@ -272,10 +244,13 @@ review:
   reviewers:
     - "Jose Antonio Ponce Cerón"
   notes: >-
-    Passed isolated AI Blind Mathematical Referee review (self-assessed, not external human peer
-    review), automated arXiv identifier lookup via src/verify_citations.py (confirming each cited
-    arXiv ID resolves to an entry with a title and /abs/ URL; authorship and mathematical claims
-    were checked separately), independent Python verifier tests, lake build, #print axioms audit
-    on Solution.lean and LeanVerifier/* (only standard Lean axioms, zero sorryAx, zero
-    native_decide; Challenge.lean intentionally contains seven comparator sorry placeholders),
-    and Palomar mechanical verification.
+    Self-assessed (not external human peer review). Core proofs passed isolated AI Blind
+    Mathematical Referee review, independent Python verifier tests, lake build, and #print axioms
+    audit on Solution.lean and LeanVerifier/* (only standard Lean axioms, zero sorryAx, zero
+    native_decide; Challenge.lean intentionally contains four comparator sorry placeholders).
+    Automated arXiv identifier lookup via src/verify_citations.py confirms each cited arXiv ID
+    resolves to an entry with a title and /abs/ URL; authorship, theorem numbering (including
+    Kravitz arXiv:2407.01835 Theorems 1.2, 1.3, and 2.1), and mathematical claims were checked
+    separately against the source papers. Following the automated Palomar editorial review of the
+    prior commit, this revision restricts the Comparator selection strictly to the four dense and
+    rectification theorems.
