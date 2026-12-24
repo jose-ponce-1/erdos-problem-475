@@ -1,10 +1,12 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Finset.Interval
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Erdős Problem #475 — Core Definitions and Structural Invariance Lemmas
@@ -12,6 +14,8 @@ import Mathlib.Tactic.LinearCombination
 Matches the exact canonical definition `Erdos475.IsValidOrdering` from
 `google-deepmind/formal-conjectures/FormalConjectures/ErdosProblems/475.lean`.
 -/
+
+@[expose] public section
 
 namespace LeanVerifier.Erdos475
 

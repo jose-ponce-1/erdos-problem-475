@@ -1,0 +1,319 @@
+{
+  "problem": 475,
+  "card_le_five_all_moduli_2_to_17": {
+    "max_modulus": 17,
+    "subsets_checked": 21776,
+    "failures": 0,
+    "elapsed_seconds": 0.0923
+  },
+  "neg_sum_absorption_orbits_11_to_43": {
+    "max_prime": 43,
+    "primes_count": 10,
+    "eligible_orbits_checked": 999,
+    "failures": 0,
+    "elapsed_seconds": 1.0159
+  },
+  "p5_four_arc_terrace_obstruction_11_to_31": {
+    "primes": [
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31
+    ],
+    "per_prime": {
+      "11": {
+        "total_b4_orbits": 22,
+        "walecki_4arc_solved": 22,
+        "walecki_4arc_failures": 0,
+        "walecki_fail_orbits": [],
+        "joint_walecki_and_gordon_4arc_failures": 0,
+        "joint_fail_orbits": [],
+        "joint_fail_non_terrace_witnesses_verified": true
+      },
+      "13": {
+        "total_b4_orbits": 43,
+        "walecki_4arc_solved": 43,
+        "walecki_4arc_failures": 0,
+        "walecki_fail_orbits": [],
+        "joint_walecki_and_gordon_4arc_failures": 0,
+        "joint_fail_orbits": [],
+        "joint_fail_non_terrace_witnesses_verified": true
+      },
+      "17": {
+        "total_b4_orbits": 116,
+        "walecki_4arc_solved": 116,
+        "walecki_4arc_failures": 0,
+        "walecki_fail_orbits": [],
+        "joint_walecki_and_gordon_4arc_failures": 0,
+        "joint_fail_orbits": [],
+        "joint_fail_non_terrace_witnesses_verified": true
+      },
+      "19": {
+        "total_b4_orbits": 172,
+        "walecki_4arc_solved": 172,
+        "walecki_4arc_failures": 0,
+        "walecki_fail_orbits": [],
+        "joint_walecki_and_gordon_4arc_failures": 0,
+        "joint_fail_orbits": [],
+        "joint_fail_non_terrace_witnesses_verified": true
+      },
+      "23": {
+        "total_b4_orbits": 335,
+        "walecki_4arc_solved": 335,
+        "walecki_4arc_failures": 0,
+        "walecki_fail_orbits": [],
+        "joint_walecki_and_gordon_4arc_failures": 0,
+        "joint_fail_orbits": [],
+        "joint_fail_non_terrace_witnesses_verified": true
+      },
+      "29": {
+        "total_b4_orbits": 735,
+        "walecki_4arc_solved": 730,
+        "walecki_4arc_failures": 5,
+        "walecki_fail_orbits": [
+          [
+            1,
+            2,
+            22,
+            25
+          ],
+          [
+            1,
+            3,
+            9,
+            14
+          ],
+          [
+            1,
+            3,
+            20,
+            23
+          ],
+          [
+            1,
+            4,
+            6,
+            14
+          ],
+          [
+            1,
+            4,
+            13,
+            17
+          ]
+        ],
+        "joint_walecki_and_gordon_4arc_failures": 4,
+        "joint_fail_orbits": [
+          [
+            1,
+            2,
+            22,
+            25
+          ],
+          [
+            1,
+            3,
+            20,
+            23
+          ],
+          [
+            1,
+            4,
+            6,
+            14
+          ],
+          [
+            1,
+            4,
+            13,
+            17
+          ]
+        ],
+        "joint_fail_non_terrace_witnesses_verified": true
+      },
+      "31": {
+        "total_b4_orbits": 917,
+        "walecki_4arc_solved": 902,
+        "walecki_4arc_failures": 15,
+        "walecki_fail_orbits": [
+          [
+            1,
+            2,
+            4,
+            7
+          ],
+          [
+            1,
+            2,
+            7,
+            25
+          ],
+          [
+            1,
+            2,
+            12,
+            20
+          ],
+          [
+            1,
+            2,
+            15,
+            17
+          ],
+          [
+            1,
+            2,
+            19,
+            22
+          ],
+          [
+            1,
+            3,
+            4,
+            22
+          ],
+          [
+            1,
+            3,
+            12,
+            22
+          ],
+          [
+            1,
+            3,
+            14,
+            24
+          ],
+          [
+            1,
+            3,
+            20,
+            26
+          ],
+          [
+            1,
+            3,
+            23,
+            26
+          ],
+          [
+            1,
+            4,
+            9,
+            25
+          ],
+          [
+            1,
+            5,
+            13,
+            19
+          ],
+          [
+            1,
+            5,
+            14,
+            29
+          ],
+          [
+            1,
+            6,
+            7,
+            29
+          ],
+          [
+            1,
+            6,
+            11,
+            23
+          ]
+        ],
+        "joint_walecki_and_gordon_4arc_failures": 13,
+        "joint_fail_orbits": [
+          [
+            1,
+            2,
+            4,
+            7
+          ],
+          [
+            1,
+            2,
+            7,
+            25
+          ],
+          [
+            1,
+            2,
+            12,
+            20
+          ],
+          [
+            1,
+            2,
+            15,
+            17
+          ],
+          [
+            1,
+            2,
+            19,
+            22
+          ],
+          [
+            1,
+            3,
+            4,
+            22
+          ],
+          [
+            1,
+            3,
+            14,
+            24
+          ],
+          [
+            1,
+            3,
+            20,
+            26
+          ],
+          [
+            1,
+            4,
+            9,
+            25
+          ],
+          [
+            1,
+            5,
+            13,
+            19
+          ],
+          [
+            1,
+            5,
+            14,
+            29
+          ],
+          [
+            1,
+            6,
+            7,
+            29
+          ],
+          [
+            1,
+            6,
+            11,
+            23
+          ]
+        ],
+        "joint_fail_non_terrace_witnesses_verified": true
+      }
+    },
+    "elapsed_seconds": 12.1725
+  }
+}

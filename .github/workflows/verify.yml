@@ -2,9 +2,10 @@ name: Formal Lean 4 & Python Verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, palomar-v2]
   pull_request:
-    branches: [main]
+    branches: [main, palomar-v2]
+  workflow_dispatch:
 
 jobs:
   verify-lean-and-python:
@@ -16,7 +17,6 @@ jobs:
       - name: Set up Lean 4 (elan) & build with Mathlib cache
         uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: lean_verifier
           build: true
 
       - name: Set up Python 3.12
@@ -38,10 +38,6 @@ jobs:
           python -m src.verify_citations AI_DISCLOSURE.md
           python -m src.verify_citations RESEARCH.md
           python -m src.audit_proof --no-build \
-            --project-dir lean_verifier \
-            --module LeanVerifier.Erdos475Dense4 \
-            --theorem LeanVerifier.Erdos475.erdos_475_dense_ge_sub_four
-          python -m src.audit_proof --no-build \
-            --project-dir lean_verifier \
-            --module LeanVerifier.Erdos475Main \
-            --theorem LeanVerifier.Erdos475.erdos_475_unconditional_frontier
+            --project-dir . \
+            --module Solution \
+            --theorem Erdos475.erdos_475_unconditional_frontier_v2

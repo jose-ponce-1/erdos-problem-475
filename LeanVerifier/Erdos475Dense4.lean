@@ -1,4 +1,6 @@
-import LeanVerifier.Erdos475Walecki
+module
+
+public import LeanVerifier.Erdos475Walecki
 
 /-!
 # Erdős Problem #475 — Unconditional All-Primes Dense Frontier `|A| ≥ p - 4`
@@ -26,6 +28,8 @@ advancing the unconditional dense frontier of Graham's Rearrangement Conjecture 
 4. **Antipodal `-c` Dichotomy**: If `(i, k)` fails `i % 2 = k % 2 ∨ k = m - 1`, dilating by `-1`
    maps `(i, k)` to `(i' = 2m - 3 - i, k')` which satisfies `i' % 2 = k' % 2 ∨ k' = m - 1`.
 -/
+
+@[expose] public section
 
 namespace LeanVerifier.Erdos475
 

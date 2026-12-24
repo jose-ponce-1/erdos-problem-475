@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 namespace LeanVerifier.Erdos475Cert
 
 /-- Compute nonempty prefix sums modulo `p` of a list of natural numbers. -/

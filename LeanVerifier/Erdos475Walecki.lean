@@ -1,4 +1,6 @@
-import LeanVerifier.Erdos475Base
+module
+
+public import LeanVerifier.Erdos475Base
 
 /-!
 # Erdős Problem #475 — Walecki–FGM Rotational Terrace and Dense Regimes `t = p - 1, p - 2, p - 3`
@@ -9,6 +11,8 @@ unconditional all-primes valid orderings for `|A| = p - 1` (Graham 1971), `|A| =
 (Bode–Harborth 2005), and `|A| = p - 3` (Hicks–Ollis–Schmitt 2019, plus the zero-sum case
 `B = {b, -b}` via `L_big ++ [b * m]`).
 -/
+
+@[expose] public section
 
 namespace LeanVerifier.Erdos475
 

@@ -1,4 +1,6 @@
-import LeanVerifier.Erdos475Dense4
+module
+
+public import LeanVerifier.Erdos475Dense4
 
 /-!
 # Erdős Problem #475 — Complete Kernel-Verified Proof for All Primes `p < 17`
@@ -15,6 +17,8 @@ to `erdos_475_primes_below_seventeen` (`p < 17`, i.e., `p ∈ {2, 3, 5, 7, 11, 1
 Every finite certificate check runs inside the Lean 4 kernel (`decide +kernel`,
 ZERO `native_decide`, ZERO `sorry`, standard axioms only).
 -/
+
+@[expose] public section
 
 namespace LeanVerifier.Erdos475
 

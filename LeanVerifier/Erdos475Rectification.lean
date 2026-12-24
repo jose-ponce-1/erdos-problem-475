@@ -1,6 +1,8 @@
-import LeanVerifier.Erdos475Base
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.Int.ModEq
+module
+
+public import LeanVerifier.Erdos475Base
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Int.ModEq
 
 /-!
 # Erdős Problem #475 — Integer Case (`ℤ \ {0}`) and Explicit Rectification (`|A|^{|A|} < p`)
@@ -13,6 +15,8 @@ Formalizes:
    `A ⊆ 𝔽_p \ {0}` satisfying `A.card ^ A.card < p` (an explicit form of the
    `log p / log log p` barrier), `A` admits a valid ordering.
 -/
+
+@[expose] public section
 
 namespace LeanVerifier.Erdos475
 

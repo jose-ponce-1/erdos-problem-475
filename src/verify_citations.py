@@ -1,7 +1,8 @@
-"""Citation verifier against arXiv API and Crossref DOI API.
+"""Automated identifier lookup against the arXiv API and Crossref DOI API.
 
-Prevents AI-hallucinated references (which trigger arXiv's 2026 one-strike
-1-year suspension policy) before any write-up or README is published.
+Checks that cited arXiv IDs and DOIs resolve to real entries with non-empty titles
+(and `/abs/` URLs for arXiv). Does not verify cited authorship, mathematical claims,
+or attribution, which must be reviewed separately.
 """
 
 from __future__ import annotations

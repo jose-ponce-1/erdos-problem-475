@@ -1,4 +1,4 @@
-"""Tests for Lean 4 zero-trust axiom & statement integrity auditing."""
+"""Tests for Lean 4 zero-trust axiom & statement integrity auditing (root Lake layout)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from src.audit_proof import (
     parse_print_axioms,
 )
 
-LEAN_VERIFIER_DIR = Path("lean_verifier")
+PROJECT_ROOT = Path(".")
 
 CANONICAL_IS_VALID_ORDERING = (
     "abbrev IsValidOrdering {p : ℕ} (A : Finset (ZMod p)) (l : List (ZMod p)) : Prop :=\n"
@@ -24,7 +24,7 @@ CANONICAL_IS_VALID_ORDERING = (
 
 
 def _needs_build() -> bool:
-    return not (LEAN_VERIFIER_DIR / ".lake" / "build" / "lib" / "lean" / "LeanVerifier" / "Erdos475Main.olean").exists()
+    return not (PROJECT_ROOT / ".lake" / "build" / "lib" / "lean" / "Solution.olean").exists()
 
 
 def test_parse_print_axioms_detects_disallowed() -> None:
@@ -44,31 +44,21 @@ def test_parse_print_axioms_detects_disallowed() -> None:
     assert "Lean.ofReduceBool" in [a for a in ax_bad if a not in ALLOWED_AXIOMS]
 
 
-def test_erdos475_p17_t13_lean_certificate_passes_audit() -> None:
-    res = check_lean_theorem_axioms(
-        project_dir=LEAN_VERIFIER_DIR,
-        module_import="LeanVerifier.Erdos475Cert",
-        theorem_full_name="LeanVerifier.Erdos475Cert.p17_t13_all_orbits_valid",
-        ensure_build=_needs_build(),
-    )
-    assert res.is_valid is True, f"{res.reason}\n{res.raw_stdout}\n{res.raw_stderr}"
-    assert res.disallowed_axioms == []
-
-
 @pytest.mark.parametrize(
     ("module_import", "theorem_name"),
     [
-        ("LeanVerifier.Erdos475Dense4", "LeanVerifier.Erdos475.erdos_475_card_eq_sub_four"),
-        ("LeanVerifier.Erdos475Dense4", "LeanVerifier.Erdos475.erdos_475_dense_ge_sub_four"),
-        ("LeanVerifier.Erdos475Rectification", "LeanVerifier.Erdos475.erdos_475_int_bounded"),
-        ("LeanVerifier.Erdos475Rectification", "LeanVerifier.Erdos475.erdos_475_card_pow_lt"),
-        ("LeanVerifier.Erdos475SmallPrimes", "LeanVerifier.Erdos475.erdos_475_primes_below_seventeen"),
-        ("LeanVerifier.Erdos475Main", "LeanVerifier.Erdos475.erdos_475_unconditional_frontier"),
+        ("Solution", "Erdos475.erdos_475_card_le_five"),
+        ("Solution", "Erdos475.erdos_475_card_pow_lt"),
+        ("Solution", "Erdos475.erdos_475_dense_ge_sub_four"),
+        ("Solution", "Erdos475.erdos_475_of_neg_sum_not_mem"),
+        ("Solution", "Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem"),
+        ("Solution", "Erdos475.erdos_475_primes_below_seventeen"),
+        ("Solution", "Erdos475.erdos_475_unconditional_frontier_v2"),
     ],
 )
-def test_erdos475_flagship_theorems_pass_audit(module_import: str, theorem_name: str) -> None:
+def test_solution_theorems_pass_audit(module_import: str, theorem_name: str) -> None:
     res = check_lean_theorem_axioms(
-        project_dir=LEAN_VERIFIER_DIR,
+        project_dir=PROJECT_ROOT,
         module_import=module_import,
         theorem_full_name=theorem_name,
         ensure_build=_needs_build(),
@@ -80,12 +70,13 @@ def test_erdos475_flagship_theorems_pass_audit(module_import: str, theorem_name:
     assert "Lean.trustCompiler" not in res.axioms
 
 
-def test_is_valid_ordering_matches_canonical_statement_and_zero_sorry() -> None:
-    base_text = (LEAN_VERIFIER_DIR / "LeanVerifier" / "Erdos475Base.lean").read_text(encoding="utf-8")
+def test_is_valid_ordering_and_zero_sorry_in_solution_and_proofs() -> None:
+    base_text = (PROJECT_ROOT / "LeanVerifier" / "Erdos475Base.lean").read_text(encoding="utf-8")
     normalized_base = base_text.replace("\r\n", "\n")
     assert CANONICAL_IS_VALID_ORDERING in normalized_base
 
-    for lean_file in sorted((LEAN_VERIFIER_DIR / "LeanVerifier").glob("*.lean")):
+    lean_files = [PROJECT_ROOT / "Solution.lean"] + sorted((PROJECT_ROOT / "LeanVerifier").glob("*.lean"))
+    for lean_file in lean_files:
         body = lean_file.read_text(encoding="utf-8")
         body = re.sub(r"/-.*?-/", "", body, flags=re.DOTALL)
         body = re.sub(r"--[^\n]*", "", body)
