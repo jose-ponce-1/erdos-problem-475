@@ -18,8 +18,9 @@ project:
     and Erdos475.erdos_475_card_pow_lt proves the explicit finite-field rectification bound
     |A|^|A| < p for every prime p by combining erdos_475_int_bounded with a self-contained
     Dirichlet pigeonhole dilation directly in F_p^x (in place of Lev's Freiman-isomorphism
-    Theorem 2.1 used in Kravitz's Theorem 1.2; for every prime p >= 7, every integer
-    |A| <= log p / log log p satisfies |A|^|A| < p);
+    Theorem 2.1 used in Kravitz's Theorem 1.2; for every prime p >= 7, Kravitz's logarithmic
+    condition |A| <= log p / log log p implies |A|^|A| < p, and the power condition covers
+    additional cases such as p = 29, |A| = 3);
     (2) Dense regime (all primes p): Erdos475.erdos_475_dense_ge_sub_four proves the
     unconditional all-primes dense frontier p <= |A| + 4 (|A| >= p - 4, covering both zero-sum
     and non-zero-sum subsets) via a closed-form Walecki-FGM 2-arc splice and antipodal
@@ -52,8 +53,9 @@ sources:
       (erdos_475_int_bounded), and establishes the explicit all-primes rectification bound
       |A|^|A| < p (Erdos475.erdos_475_card_pow_lt) using a self-contained Dirichlet pigeonhole
       dilation directly in F_p^x in place of Lev's Freiman-isomorphism Theorem 2.1 used in
-      Kravitz's proof of Theorem 1.2 (|A| <= log p / log log p). For every prime p >= 7, any
-      integer |A| <= log p / log log p satisfies |A|^|A| < p.
+      Kravitz's proof of Theorem 1.2 (|A| <= log p / log log p). For every prime p >= 7,
+      the logarithmic condition |A| <= log p / log log p implies |A|^|A| < p, and the power
+      condition covers additional cases such as p = 29, |A| = 3.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Distinct Partial Sums in Cyclic Groups: Polynomial Method and Constructive Approaches"
@@ -192,10 +194,11 @@ fidelity:
     (2) Erdos475.erdos_475_card_pow_lt adapts Kravitz's rectification strategy (Theorem 1.2,
     |A| <= log p / log log p via Lev's Freiman-isomorphism Theorem 2.1) by replacing Lev's
     criterion with a self-contained Dirichlet pigeonhole dilation directly in F_p^x, yielding
-    the explicit integer-exponent condition |A|^|A| < p for every prime p (which strictly
-    implies |A| <= floor(log p / log log p) for all primes p >= 7; for p in {3, 5}, log p / log log p
-    is inflated because log log p is near 0, and all nonempty subsets of F_p \ {0} already fall
-    under p <= |A| + 4).
+    the explicit integer-exponent condition |A|^|A| < p for every prime p (for every prime
+    p >= 7, Kravitz's logarithmic condition |A| <= log p / log log p implies |A|^|A| < p, and
+    the power condition covers additional cases such as p = 29, |A| = 3 where 3^3 = 27 < 29
+    while log 29 / log log 29 ≈ 2.77; for p in {3, 5}, log p / log log p is inflated because
+    log log p is near 0, and all nonempty subsets of F_p \ {0} already fall under p <= |A| + 4).
     (3) Erdos475.erdos_475_dense_ge_sub_four and
     Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem are original Lean 4 proofs via a
     closed-form Walecki-FGM 2-arc splice, antipodal parity reflection, and zero-sum complement
@@ -216,7 +219,7 @@ alignment:
       lean: "Erdos475.erdos_475_card_pow_lt"
       module: "LeanVerifier/Erdos475Rectification.lean"
       status: "proved"
-      note: "Explicit finite-field rectification bound |A|^|A| < p for all primes p (implies |A| <= log p / log log p for all primes p >= 7)."
+      note: "Explicit finite-field rectification bound |A|^|A| < p for all primes p (for every prime p >= 7, the logarithmic condition |A| <= log p / log log p implies |A|^|A| < p, and the power condition covers additional cases such as p = 29, |A| = 3)."
     - source: "Closed-form Walecki-FGM 2-arc splice and parity reflection (extending Hicks-Ollis-Schmitt arXiv:1809.02684 |A| >= p - 3)"
       lean: "Erdos475.erdos_475_dense_ge_sub_four"
       module: "LeanVerifier/Erdos475Dense4.lean"

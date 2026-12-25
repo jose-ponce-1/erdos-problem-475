@@ -61,7 +61,7 @@ Todos los teoremas expuestos en `comparator.json` / `Challenge.lean` / `Solution
   Demostrado a partir de `erdos_475_int_bounded`, que formaliza la prueba inductiva positivo-antes-que-negativo de Kravitz con todas las sumas parciales acotadas en $[-\sum N, +\sum P]$.
 - **Teorema 2 (`Erdos475.erdos_475_card_pow_lt`, rectificación explícita en $\mathbb{F}_p$):**
   $$\forall p \text{ primo},\; \forall A \subseteq \mathbb{F}_p \setminus \{0\},\quad |A|^{|A|} < p \implies \exists l,\; \mathrm{IsValidOrdering}(A, l).$$
-  Combina `erdos_475_int_bounded` con una dilatación autocontenida por el principio del palomar de Dirichlet directamente sobre `ZMod p` (en lugar del criterio de isomorfismo de Freiman de Lev, Theorem 2.1, usado por Kravitz en su prueba del Theorem 1.2). Para todo primo $p \ge 7$, todo entero $|A| \le \log p / \log \log p$ satisface $|A|^{|A|} < p$.
+  Combina `erdos_475_int_bounded` con una dilatación autocontenida por el principio del palomar de Dirichlet directamente sobre `ZMod p` (en lugar del criterio de isomorfismo de Freiman de Lev, Theorem 2.1, usado por Kravitz en su prueba del Theorem 1.2). Para todo primo $p \ge 7$, la condición logarítmica $|A| \le \log p / \log \log p$ implica $|A|^{|A|} < p$, y la condición de potencia cubre casos adicionales (por ejemplo, $p = 29, |A| = 3$, donde $3^3 = 27 < 29$ mientras $\log 29 / \log \log 29 \approx 2.77$).
 
 ### 3.2. Construcción Densa Incondicional para Todo Primo $p$: $|A| \ge p - 4$ (`LeanVerifier/Erdos475Walecki.lean` + `LeanVerifier/Erdos475Dense4.lean`)
 - **Teorema 3 (`Erdos475.erdos_475_dense_ge_sub_four`):**

@@ -22,8 +22,9 @@ is excluded, so an intermediate or total partial sum may equal `0`.
    finite subset `A ⊆ ℤ \ {0}` admits a valid ordering.
 2. `Erdos475.erdos_475_card_pow_lt`: explicit finite-field rectification bound `|A|^{|A|} < p`
    for every prime `p`, proved by combining Kravitz's bounded positive-before-negative integer
-   ordering with a self-contained Dirichlet pigeonhole dilation in `𝔽_p^×` (implies Kravitz's
-   Theorem 1.2 bound `|A| ≤ log p / log log p` for all primes `p ≥ 7`).
+   ordering with a self-contained Dirichlet pigeonhole dilation in `𝔽_p^×` (for every prime
+   `p ≥ 7`, Kravitz's logarithmic condition `|A| ≤ log p / log log p` implies `|A|^{|A|} < p`,
+   and the power condition covers additional cases such as `p = 29, |A| = 3`).
 3. `Erdos475.erdos_475_dense_ge_sub_four`: unconditional all-primes dense frontier `p ≤ |A| + 4`
    (`|A| ≥ p - 4`, covering both zero-sum and non-zero-sum subsets) via a closed-form
    Walecki–FGM 2-arc splice and antipodal parity-reflection construction, extending the
